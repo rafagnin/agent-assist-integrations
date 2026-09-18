@@ -37,6 +37,7 @@ import {
 import MessagingPlatformService from "./platformServices/MessagingPlatformService";
 import TwilioFlexPlatformService from "./platformServices/TwilioFlexPlatformService";
 import ServiceCloudVoicePlatformService from "./platformServices/ServiceCloudVoicePlatformService";
+import CiscoWebexPlatformService from "./platformServices/CiscoWebexPlatformService";
 
 // This Zone.js flag must be set to prevent monkey-patching of DOM APIs,
 // some of which are forbidden by Lightning Web Security (LWS).
@@ -85,13 +86,18 @@ export default class AgentAssistContainerModule extends LightningElement {
     fields: ["VoiceCall.VendorCallKey"]
   })
   voiceCall;
+  @wire(getRecord, { recordId: "$recordId", fields: ["Task.CallObject"] })
+  task;
 
   // LWC Getters - deconstruct values from @wire objects on demand
   @api get contactPhone() {
-    return getFieldValue(this.contact.data, "Contact.Phone");
+    return getFieldValue(this.contact?.data, "Contact.Phone");
   }
   @api get vendorCallKey() {
-    return getFieldValue(this.voiceCall.data, "VoiceCall.VendorCallKey");
+    return getFieldValue(this.voiceCall?.data, "VoiceCall.VendorCallKey");
+  }
+  @api get callIdentifier() {
+    return getFieldValue(this.task?.data, "Task.CallObject");
   }
   @api get projectLocationName() {
     return this.conversationProfile.split("/conversationProfiles")[0];
@@ -132,6 +138,8 @@ export default class AgentAssistContainerModule extends LightningElement {
         this.platformService = new MessagingPlatformService(this, refs);
       } else if (this.platform === "twilioflex") {
         this.platformService = new TwilioFlexPlatformService(this, refs);
+      } else if (this.platform === "ciscowebex" || this.platform === "webex") {
+        this.platformService = new CiscoWebexPlatformService(this, refs);
       } else if (this.platform.includes("servicecloudvoice")) {
         this.platformService = new ServiceCloudVoicePlatformService(this, refs);
       } else {

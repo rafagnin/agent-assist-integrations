@@ -37,7 +37,7 @@
       <property name="channel" type="String" default="chat" label="Channel"
         description="The type of conversation channel, either 'chat' or 'voice'. [Required]" />
       <property name="platform" type="String" default="messaging" label="Platform"
-        description="The Salesforce platform integration (e.g., messaging, twilioflex, servicecloudvoice-nice). [Required]" />
+        description="The Salesforce platform integration (e.g., messaging, twilioflex, ciscowebex, servicecloudvoice-nice). [Required]" />
       <property name="consumerKey" type="String" default="" label="Connected App Consumer Key"
         description="The Consumer Key from your Salesforce Connected App for authentication. [Required]" />
       <property name="consumerSecret" type="String" default="" label="Connected App Consumer Secret"

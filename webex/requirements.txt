@@ -1,0 +1,10 @@
+grpcio>=1.71.2
+grpcio-tools>=1.71.2
+protobuf>=5.29.3
+PyJWT[crypto]==2.8.0
+requests>=2.31.0
+cachetools==5.3.3
+google-cloud-dialogflow
+redis
+google-cloud-pubsub
+
